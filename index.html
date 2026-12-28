@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ziqin Sun | Embodied AI × Product</title>
   <meta name="description" content="Ziqin Sun (孙姿勤) — Embodied AI Engineer Intern at Jacobi (Guangzhou), aspiring AI & Robotics Product Manager." />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261228" />
 </head>
 <body>
   <!-- Ambient luminous light orbs + Full-page silky cursor spotlight -->
@@ -97,31 +97,85 @@
           <div class="stats-strip" id="statsStrip"></div>
         </div>
 
-        <!-- Interactive 5-DOF Robotic Arm Pick-and-Drop Mini-Game -->
-        <div class="ik-stage glass-card" id="ikStage">
-          <div class="stage-tabs">
-            <span class="stage-game-title" data-i18n="armGameTitle">🎮 5-DOF 机械臂抓取挑战</span>
-            <button class="ik-mode-pill" id="ikModeBtn" type="button"></button>
+        <!-- Interactive 5-DOF Robotic Arm · Pick & Drop Challenge -->
+        <div class="arm-stage" id="ikStage">
+          <div class="arm-head">
+            <div class="arm-title">
+              <span class="arm-live-dot" aria-hidden="true"></span>
+              <span data-i18n="armGameTitle">5-DOF 机械臂 · 抓取挑战</span>
+            </div>
+            <div class="arm-seg" id="armModeSeg" role="tablist" aria-label="Game mode">
+              <span class="arm-seg-thumb" aria-hidden="true"></span>
+              <button class="arm-seg-btn is-active" data-arm-mode="play" role="tab" aria-selected="true" type="button" data-i18n="armModePlay">挑战</button>
+              <button class="arm-seg-btn" data-arm-mode="free" role="tab" aria-selected="false" type="button" data-i18n="armModeFree">自由</button>
+              <button class="arm-seg-btn" data-arm-mode="demo" role="tab" aria-selected="false" type="button" data-i18n="armModeDemo">演示</button>
+            </div>
           </div>
 
-          <div class="stage-pane is-active" id="paneArm">
-            <canvas id="ikCanvas" aria-label="Playable 5-DOF Robotic Arm Mini-Game"></canvas>
-            <div class="ik-telemetry">
-              <div class="tele-item">
-                <span class="tele-key">SCORE</span>
-                <span class="tele-val tele-accent" id="teleScore">0</span>
+          <div class="arm-viewport" id="armViewport" tabindex="0" aria-label="5-DOF robotic arm pick and drop game">
+            <canvas id="ikCanvas" aria-hidden="true"></canvas>
+
+            <div class="arm-hud" aria-hidden="true">
+              <div class="arm-hud-left">
+                <span class="arm-mode-tag" id="armModeTag">AUTO</span>
+                <div class="arm-time is-hidden" id="armTimeWrap">
+                  <span class="arm-time-val" id="armTime">0:30</span>
+                  <span class="arm-time-track"><span class="arm-time-bar" id="armTimeBar"></span></span>
+                </div>
               </div>
-              <div class="tele-item">
-                <span class="tele-key">COMBO / BEST</span>
-                <span class="tele-val" id="teleCombo">×1 · BEST 0</span>
-              </div>
-              <div class="tele-item">
-                <span class="tele-key">GRIPPER</span>
-                <span class="tele-val tele-accent" id="teleGrip">OPEN</span>
+              <div class="arm-hud-right">
+                <span class="arm-score is-hidden" id="armScore">0</span>
+                <span class="arm-combo" id="armComboChip">
+                  <span id="armComboText">COMBO ×2</span>
+                  <span class="arm-combo-track"><span class="arm-combo-bar" id="armComboBar"></span></span>
+                </span>
               </div>
             </div>
-            <p class="ik-footnote" data-i18n="ikHint">按住抓取发光能量球，拖进右侧虚线目标区得分 · 连击翻倍！</p>
+
+            <div class="arm-overlay is-visible" id="armOverlay">
+              <div class="arm-card" id="armStartCard">
+                <span class="arm-card-kicker">PICK &amp; DROP · 30s</span>
+                <h3 class="arm-card-title" data-i18n="armStartTitle">机械臂抓取挑战</h3>
+                <p class="arm-card-desc" data-i18n="armStartDesc">30 秒内操控 5 自由度机械臂，把能量球投进传送门</p>
+                <ul class="arm-rules">
+                  <li><span class="arm-rule-ico">✋</span><span data-i18n="armRule1">按住鼠标 / 空格抓取，松手投放</span></li>
+                  <li><span class="arm-rule-ico">↗</span><span data-i18n="armRule2">甩出去也能进：花式投篮 ×1.5</span></li>
+                  <li><span class="arm-rule-ico">★</span><span data-i18n="armRule3">金球 +300 & +2 秒 · ✕ 故障球 −3 秒</span></li>
+                  <li><span class="arm-rule-ico">⚡</span><span data-i18n="armRule4">3.5 秒内连投触发连击，最高 ×5</span></li>
+                </ul>
+                <div class="arm-card-actions">
+                  <button class="arm-btn-primary" data-arm-action="start" type="button"><span data-i18n="armStartBtn">开始挑战</span><kbd>Enter</kbd></button>
+                  <button class="arm-btn-ghost" data-arm-action="free" type="button" data-i18n="armFreeBtn">先随便玩玩</button>
+                </div>
+              </div>
+
+              <div class="arm-card" id="armResultCard" hidden>
+                <span class="arm-card-kicker" data-i18n="armResultTitle">时间到！</span>
+                <div class="arm-res-score">
+                  <span id="armResScore">0</span>
+                  <span class="arm-res-new" id="armResNew" data-i18n="armNewBest" hidden>新纪录！</span>
+                </div>
+                <div class="arm-res-best">BEST <span id="armResBest">0</span></div>
+                <div class="arm-res-stats">
+                  <div><span id="armResDelivered">0</span><small data-i18n="armStatDelivered">投递</small></div>
+                  <div><span id="armResCombo">×0</span><small data-i18n="armStatCombo">最高连击</small></div>
+                  <div><span id="armResTrick">0</span><small data-i18n="armStatTrick">花式投篮</small></div>
+                </div>
+                <div class="arm-card-actions">
+                  <button class="arm-btn-primary" data-arm-action="start" type="button"><span data-i18n="armRetryBtn">再来一局</span><kbd>R</kbd></button>
+                  <button class="arm-btn-ghost" data-arm-action="free" type="button" data-i18n="armFreeBtn">先随便玩玩</button>
+                </div>
+              </div>
+            </div>
           </div>
+
+          <div class="arm-stats">
+            <div class="arm-stat"><span class="arm-stat-k">SCORE</span><span class="arm-stat-v is-accent" id="teleScore">0</span></div>
+            <div class="arm-stat"><span class="arm-stat-k">COMBO</span><span class="arm-stat-v" id="teleCombo">×1</span></div>
+            <div class="arm-stat"><span class="arm-stat-k">BEST</span><span class="arm-stat-v" id="teleBest">0</span></div>
+            <div class="arm-stat"><span class="arm-stat-k">GRIPPER</span><span class="arm-stat-v is-accent" id="teleGrip">OPEN</span></div>
+          </div>
+          <p class="arm-hint" data-i18n="ikHint">按住鼠标或空格抓取 · 松手投放 · 甩出去也能进 · R 重开</p>
         </div>
       </section>
 
@@ -343,6 +397,6 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=20261228"></script>
 </body>
 </html>
