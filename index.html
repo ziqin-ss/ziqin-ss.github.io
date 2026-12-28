@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ziqin Sun | Embodied AI × Product</title>
+  <meta name="description" content="Ziqin Sun (孙姿勤) — Embodied AI Engineer Intern at Jacobi (Guangzhou), aspiring AI & Robotics Product Manager." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient luminous light orbs + Full-page silky cursor spotlight -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+  </div>
+
+  <!-- Scroll progress bar in dynamic highlight color -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Top Navigation -->
+    <header class="site-nav">
+      <a href="#top" class="brand-mark" id="brandMark">ziqin sun</a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#skills" data-i18n="navSkills">技术栈</a>
+        <a href="#experience" data-i18n="navExp">实习</a>
+        <a href="#projects" data-i18n="navProjects">项目</a>
+        <a href="#education" data-i18n="navEdu">教育</a>
+        <a href="#patents" data-i18n="navPatents">专利</a>
+        <a href="#personal" data-i18n="navPersonal">生活</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn accent-btn" id="accentBtn" type="button" title="Shift highlight color">
+          <span class="accent-dot" aria-hidden="true"></span>
+        </button>
+        <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Toggle language">EN</button>
+        <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="cmd-trigger" id="cmdTrigger" type="button">
+          <span data-i18n="cmdHint">快捷命令</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO SECTION -->
+      <section class="hero-section">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span id="heroStatusText"></span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="highlight-trigger" id="hiTrigger" tabindex="0" title="Click or hover for a fresh vibe color!"></span>
+            <span id="heroHeadline"></span>
+          </h1>
+
+          <p class="hero-lead" id="heroIntro1"></p>
+          <p class="hero-sub" id="heroIntro2"></p>
+
+          <!-- Lively PM Vibe Pills -->
+          <div class="vibe-strip" id="vibeStrip"></div>
+
+          <!-- Contact & GitHub Actions (Dual Emails + GitHub with Sphinx conveyor arrows) -->
+          <div class="hero-cta-row">
+            <a class="solid-btn sx-link" href="https://github.com/ziqinsun670-gif" target="_blank" rel="noopener noreferrer">
+              <span class="sx-arrow" aria-hidden="true"><span>↳</span><span>↳</span></span>
+              <span>GitHub</span>
+            </a>
+
+            <button class="solid-btn secondary-solid sx-link" data-copy-email="ziqinsun670@gmail.com" type="button">
+              <span class="sx-arrow" aria-hidden="true"><span>↳</span><span>↳</span></span>
+              <span class="email-badge">Gmail</span>
+              <span>ziqinsun670@gmail.com</span>
+            </button>
+
+            <button class="solid-btn secondary-solid sx-link" data-copy-email="zunzq7@mail2.sysu.edu.cn" type="button">
+              <span class="sx-arrow" aria-hidden="true"><span>↳</span><span>↳</span></span>
+              <span class="email-badge">SYSU</span>
+              <span>zunzq7@mail2.sysu.edu.cn</span>
+            </button>
+          </div>
+
+          <div class="stats-strip" id="statsStrip"></div>
+        </div>
+
+        <!-- Interactive 5-DOF Robotic Arm Pick-and-Drop Mini-Game -->
+        <div class="ik-stage glass-card" id="ikStage">
+          <div class="stage-tabs">
+            <span class="stage-game-title" data-i18n="armGameTitle">🎮 5-DOF 机械臂抓取挑战</span>
+            <button class="ik-mode-pill" id="ikModeBtn" type="button"></button>
+          </div>
+
+          <div class="stage-pane is-active" id="paneArm">
+            <canvas id="ikCanvas" aria-label="Playable 5-DOF Robotic Arm Mini-Game"></canvas>
+            <div class="ik-telemetry">
+              <div class="tele-item">
+                <span class="tele-key">SCORE</span>
+                <span class="tele-val tele-accent" id="teleScore">0</span>
+              </div>
+              <div class="tele-item">
+                <span class="tele-key">COMBO / BEST</span>
+                <span class="tele-val" id="teleCombo">×1 · BEST 0</span>
+              </div>
+              <div class="tele-item">
+                <span class="tele-key">GRIPPER</span>
+                <span class="tele-val tele-accent" id="teleGrip">OPEN</span>
+              </div>
+            </div>
+            <p class="ik-footnote" data-i18n="ikHint">按住抓取发光能量球，拖进右侧虚线目标区得分 · 连击翻倍！</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01. TECH STACK (Right after the Robotic Arm!) -->
+      <section class="content-section reveal" id="skills">
+        <div class="section-head">
+          <span class="section-index">01</span>
+          <h2 data-i18n="secSkills">技术栈</h2>
+        </div>
+        <div class="skills-card glass-card" id="skillsCard"></div>
+      </section>
+
+      <!-- 02. INTERNSHIP SECTION -->
+      <section class="content-section reveal" id="experience">
+        <div class="section-head">
+          <span class="section-index">02</span>
+          <h2 data-i18n="secExp">实习经历</h2>
+        </div>
+        <div class="experience-card glass-card" id="experienceCard"></div>
+      </section>
+
+      <!-- 03. INTERACTIVE SCROLLING PROJECTS SECTION -->
+      <section class="content-section projects-section reveal" id="projects">
+        <div class="section-head projects-head">
+          <div class="section-head-left">
+            <span class="section-index">03</span>
+            <div>
+              <h2 data-i18n="secProjects">精选项目</h2>
+              <p class="section-sub" data-i18n="secProjectsHint">横向滚动或拖拽卡片 · 每张卡片都附带「产品视角」与技术细节</p>
+            </div>
+          </div>
+
+          <div class="projects-controls">
+            <!-- Sphinx-inspired minimal opacity View Switcher (Rail / List) -->
+            <div class="sx-view-switch" id="projectViewSwitch" role="tablist">
+              <button class="sx-view-btn is-active" data-project-view="rail" data-i18n="viewRail" type="button">滚动视图</button>
+              <span class="sx-view-sep">/</span>
+              <button class="sx-view-btn" data-project-view="list" data-i18n="viewList" type="button">列表预览</button>
+            </div>
+
+            <div class="filter-group" id="projectFilters" role="tablist">
+              <button class="filter-pill is-active" data-filter="all" data-i18n="filterAll" type="button">全部 (5)</button>
+              <button class="filter-pill" data-filter="lead" data-i18n="filterLead" type="button">0→1 负责人 (2)</button>
+              <button class="filter-pill" data-filter="embodied" data-i18n="filterEmbodied" type="button">具身与控制 (2)</button>
+              <button class="filter-pill" data-filter="opensource" data-i18n="filterOpen" type="button">开源框架 (1)</button>
+            </div>
+
+            <div class="rail-nav" id="railNavControls">
+              <button class="drift-toggle is-active" id="driftToggle" type="button"></button>
+              <button class="rail-arrow" id="railPrev" type="button" aria-label="Previous project">←</button>
+              <button class="rail-arrow" id="railNext" type="button" aria-label="Next project">→</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 1: Horizontal Scrolling Rail (with Spotlight Focus Hover) -->
+        <div id="projectsRailWrap">
+          <div class="projects-viewport" id="projectsViewport">
+            <div class="projects-track" id="projectsTrack"></div>
+          </div>
+
+          <!-- Custom Interactive Scrubber / Progress Rail -->
+          <div class="rail-progress-wrap">
+            <div class="rail-progress-track" id="railProgressTrack">
+              <div class="rail-progress-thumb" id="railProgressThumb"></div>
+            </div>
+            <span class="rail-counter" id="railCounter">01 / 05</span>
+          </div>
+        </div>
+
+        <!-- View 2: Sphinx-Inspired Split Index List + Live Glass Preview -->
+        <div class="projects-list-view" id="projectsListWrap" hidden>
+          <div class="sx-index-list" id="projectsIndexList"></div>
+          <div class="sx-live-preview glass-card" id="projectsLivePreview"></div>
+        </div>
+      </section>
+
+      <!-- 04. EDUCATION & HONORS (First in About Me!) -->
+      <section class="content-section reveal" id="education">
+        <div class="section-head">
+          <span class="section-index">04</span>
+          <h2 data-i18n="secEduHonors">教育经历与荣誉</h2>
+        </div>
+        <div class="background-grid">
+          <div class="bg-card glass-card" id="eduCard"></div>
+          <div class="bg-card glass-card" id="awardsCard"></div>
+        </div>
+      </section>
+
+      <!-- 05. PATENTS SECTION (Second in About Me!) -->
+      <section class="content-section reveal" id="patents">
+        <div class="section-head">
+          <span class="section-index">05</span>
+          <h2 data-i18n="secPatents">发明专利（2 项已受理 · 1 项准备中）</h2>
+        </div>
+        <div class="patents-grid" id="patentsGrid"></div>
+      </section>
+
+      <!-- 06. PERSONAL LIFE, HOBBIES & PHOTO MOMENTS (Third in About Me!) -->
+      <section class="content-section reveal" id="personal">
+        <div class="section-head">
+          <span class="section-index">06</span>
+          <div>
+            <h2 data-i18n="secPersonal">个人生活 · 性格与热爱</h2>
+            <p class="section-sub" id="personalIntro"></p>
+          </div>
+        </div>
+        <div class="personal-bento" id="personalBento"></div>
+
+        <!-- Fluid Photo Wall nested naturally under Personal Life -->
+        <div class="section-head section-head-between" id="gallery" style="margin-top:44px">
+          <div class="section-head-left">
+            <span class="section-index">06.2</span>
+            <div>
+              <h2 data-i18n="secGallery">实践与生活瞬间</h2>
+              <p class="section-sub" data-i18n="secGalleryHint">自由拼贴画廊 · 支持宽图/竖图/方图自然混排，后续可直接往 data.js 补充照片</p>
+            </div>
+          </div>
+          <div class="filter-group" id="galleryLayoutSwitch">
+            <button class="filter-pill is-active" data-gallery-layout="bento" data-i18n="galleryModeBento" type="button">自由拼贴</button>
+            <button class="filter-pill" data-gallery-layout="polaroid" data-i18n="galleryModePolaroid" type="button">拍立得漫游</button>
+          </div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid" data-layout="bento"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer glass-card">
+      <div class="footer-left">
+        <span class="footer-brand">ziqin sun</span>
+        <span class="footer-tagline" data-i18n="footerTag">保持极简审美，保持好奇与热情，把好技术做成好产品 ✨</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/ziqinsun670-gif" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="sep">/</span>
+        <button class="text-link-btn" data-copy-email="ziqinsun670@gmail.com" type="button">ziqinsun670@gmail.com</button>
+        <span class="sep">/</span>
+        <button class="text-link-btn" data-copy-email="zunzq7@mail2.sysu.edu.cn" type="button">zunzq7@mail2.sysu.edu.cn</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Project Detail Slide-Over Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top">
+        <span class="modal-badge" id="modalBadge"></span>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close">✕</button>
+      </div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-meta" id="modalMeta"></p>
+      <div class="modal-pm-lens" id="modalPmLens"></div>
+      <p class="modal-summary" id="modalSummary"></p>
+
+      <div class="modal-metrics" id="modalMetrics"></div>
+
+      <div class="modal-block" id="modalGalleryBlock" style="display:none">
+        <h4 data-i18n="modalGallery">项目截图与实拍</h4>
+        <div class="modal-gallery" id="modalGallery"></div>
+      </div>
+
+      <div class="modal-block">
+        <h4 data-i18n="modalDetails">项目推进与核心成果</h4>
+        <ul class="modal-list" id="modalDetails"></ul>
+      </div>
+
+      <div class="modal-block">
+        <h4 data-i18n="modalStack">核心能力与技术栈</h4>
+        <div class="tag-list" id="modalStack"></div>
+      </div>
+
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K / Cmd+K) -->
+  <div class="cmd-backdrop" id="cmdModal" aria-hidden="true">
+    <div class="cmd-box" role="dialog" aria-modal="true">
+      <div class="cmd-input-row">
+        <span class="cmd-prompt">&gt;</span>
+        <input type="text" id="cmdInput" autocomplete="off" spellcheck="false" />
+        <kbd>ESC</kbd>
+      </div>
+      <ul class="cmd-list" id="cmdList"></ul>
+    </div>
+  </div>
+
+  <!-- Lightbox for full-size project & practice photos -->
+  <div class="lightbox-backdrop" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Floating Bottom-Right Liquid Glass Dock (Sphinx-inspired single-backdrop toast) -->
+  <aside class="sx-dock" id="sxDock" aria-label="Live updates">
+    <div class="sx-dock-inner">
+      <div class="sx-dock-top">
+        <span class="sx-dock-tag-wrap">
+          <span class="sx-dock-pulse" aria-hidden="true"></span>
+          <span class="sx-dock-tag" id="sxDockTag"></span>
+        </span>
+        <div class="sx-dock-controls">
+          <button class="sx-dock-btn" id="sxDockPrev" type="button" aria-label="Previous update">‹</button>
+          <button class="sx-dock-btn" id="sxDockNext" type="button" aria-label="Next update">›</button>
+          <button class="sx-dock-btn" id="sxDockClose" type="button" aria-label="Dismiss">✕</button>
+        </div>
+      </div>
+      <button class="sx-dock-body" id="sxDockAction" type="button">
+        <div class="sx-dock-title" id="sxDockTitle"></div>
+        <div class="sx-dock-meta" id="sxDockMeta"></div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
